@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>회원가입</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <h1>회원가입</h1>
+      <p class="sub">새 계정을 만듭니다</p>
+    </header>
+
+    <section class="card">
+      <p id="banner-register" class="alert hidden" role="alert"></p>
+      <form class="form" method="post" action="register_submit.php" autocomplete="on">
+        <label for="reg-username">아이디</label>
+        <input id="reg-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" required />
+
+        <label for="reg-password">비밀번호</label>
+        <input id="reg-password" name="password" type="password" autocomplete="new-password" minlength="4" required />
+
+        <button type="submit" class="btn primary">가입하기</button>
+      </form>
+
+      <nav class="nav-links">
+        <a href="login.html">로그인</a>
+      </nav>
+    </section>
+  </div>
+  <script>
+    (function () {
+      var p = new URLSearchParams(location.search);
+      var el = document.getElementById('banner-register');
+      if (!el) return;
+      var code = p.get('err');
+      if (code === 'dup') {
+        el.textContent = '이미 사용 중인 아이디입니다.';
+        el.classList.remove('hidden');
+        el.classList.add('alert-error');
+      } else if (code === 'validation') {
+        el.textContent = '입력값을 확인해 주세요.';
+        el.classList.remove('hidden');
+        el.classList.add('alert-error');
+      } else if (p.get('ok') === '1') {
+        el.textContent = '회원가입이 완료되었습니다. 로그인해 주세요.';
+        el.classList.remove('hidden');
+        el.classList.add('alert-success');
+      }
+    })();
+  </script>
+</body>
+</html>
